@@ -1,26 +1,192 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Untold custom colors */
+  --color-untold-cream: #FFF8F0;
+  --color-untold-paper: #FAFAF5;
+  --color-untold-forest: #1E3A2F;
+  --color-untold-mint-start: #F0F8F2;
+  --color-untold-mint-end: #EBF4ED;
+
+  /* Font families */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "Fira Code", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Light-only app: Untold pastel mint palette ──────────────── */
+:root {
+  --background: #F0F8F2;
+  --foreground: #1E3A2F;
+  --card: #FFF8F0;
+  --card-foreground: #1E3A2F;
+  --popover: #FFF8F0;
+  --popover-foreground: #1E3A2F;
+  --primary: #1E3A2F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8F2EC;
+  --secondary-foreground: #1E3A2F;
+  --muted: #E0EDDF;
+  --muted-foreground: #5A7A6A;
+  --accent: #E8F2EC;
+  --accent-foreground: #1E3A2F;
+  --destructive: #DC4545;
+  --border: rgba(30, 58, 47, 0.1);
+  --input: rgba(30, 58, 47, 0.1);
+  --ring: #1E3A2F;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(
+      135deg,
+      #F0F8F2 0%,
+      #EBF4ED 25%,
+      #F4F0EC 50%,
+      #EBF4ED 75%,
+      #F0F8F2 100%
+    );
+    background-size: 200% 200%;
+    animation: ambient-drift 20s ease-in-out infinite;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  html {
+    @apply font-sans;
+    background-color: #F0F8F2;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Utility classes ───────────────────────────────────────────── */
+.font-number {
+  font-family: var(--font-mono);
+}
+
+/* Card stripes background */
+.card-stripes {
+  background-image: repeating-linear-gradient(
+    65deg,
+    #FFB8B8 0px, #FFB8B8 14px,
+    #FFF8F0 14px, #FFF8F0 20px,
+    #FFE08C 20px, #FFE08C 32px,
+    #FFF8F0 32px, #FFF8F0 38px,
+    #A8DDC8 38px, #A8DDC8 54px,
+    #FFF8F0 54px, #FFF8F0 60px,
+    #B8C8E8 60px, #B8C8E8 72px,
+    #FFF8F0 72px, #FFF8F0 78px,
+    #F8B8E0 78px, #F8B8E0 92px,
+    #FFF8F0 92px, #FFF8F0 98px,
+    #FFD0A8 98px, #FFD0A8 110px,
+    #FFF8F0 110px, #FFF8F0 116px,
+    #A8E0D8 116px, #A8E0D8 130px,
+    #FFF8F0 130px, #FFF8F0 136px,
+    #C8B8E8 136px, #C8B8E8 150px,
+    #FFF8F0 150px, #FFF8F0 156px
+  );
+  opacity: 0.85;
+}
+
+/* Mac-dot window */
+.mac-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.mac-dots .dot-red { background: #FF6058; }
+.mac-dots .dot-yellow { background: #FFBE30; }
+.mac-dots .dot-green { background: #2BC840; }
+
+/* ── Ambient background animation ──────────────────────────────── */
+@keyframes ambient-drift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none !important;
+  }
+}
+
+/* Soft floating orbs */
+.ambient-orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(40px);
+}
+
+.ambient-orb-1 {
+  top: 15%;
+  left: 8%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(168, 221, 200, 0.12) 0%, transparent 70%);
+  animation: orb-drift-1 30s ease-in-out infinite;
+}
+
+.ambient-orb-2 {
+  bottom: 20%;
+  right: 10%;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(244, 240, 236, 0.2) 0%, transparent 70%);
+  animation: orb-drift-2 25s ease-in-out infinite;
+}
+
+@keyframes orb-drift-1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(50px, 30px); }
+}
+
+@keyframes orb-drift-2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-40px, -25px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb {
+    animation: none !important;
+  }
 }
